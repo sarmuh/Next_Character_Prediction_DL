@@ -1,0 +1,19 @@
+import torch
+
+#Yo'llar (Paths)
+RAW_TEXT_PATH = "data/raw_text.txt"
+VOCAB_PATH = "data/vocab.json"
+MODEL_SAVE_PATH = "saved_models/vanilla_rnn.pt"
+
+SEQ_LEN = 64
+BATCH_SIZE = 64
+
+EMBEDD_DIM = 32
+HIDDEN_SIZE = 128
+NUM_LAYERS = 2
+
+# Train parametrs
+LR = 0.003
+EPOCHS = 30
+
+
