@@ -16,4 +16,4 @@ NUM_LAYERS = 2
 LR = 0.003
 EPOCHS = 30
 
-
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
