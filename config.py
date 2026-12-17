@@ -5,6 +5,7 @@ RAW_TEXT_PATH = "data/raw_text.txt"
 VOCAB_PATH = "data/vocab.json"
 MODEL_SAVE_PATH = "saved_models/vanilla_rnn.pt"
 
+#Data parametrs
 SEQ_LEN = 64
 BATCH_SIZE = 64
 
