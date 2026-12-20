@@ -1,5 +1,4 @@
 import json
-from operator import index
 import os
 import torch
 from torch.utils.data import Dataset, DataLoader
@@ -13,7 +12,7 @@ def build_vocab(text: str, save_path: str = config.VOCAB_PATH):
     # Takrorlanmas so'zlar
     chars = sorted(set(text))
 
-    #So'zdan indeksga va Indeksdan so'zga lug'atini tuzamiz.
+    # Belgidan indeksga va Indeksdan belgiga lug'atini tuzamiz.
     char2idx = {char: idx for idx, char in enumerate(chars)}
     idx2char = {idx: char for char, idx in char2idx.items()}
 
@@ -30,7 +29,7 @@ def build_vocab(text: str, save_path: str = config.VOCAB_PATH):
     return char2idx, idx2char
 
 def load_vocab(vocab_path: str = config.VOCAB_PATH):
-    """So'zlar lug'atni yuklash
+    """Belgilar lug'atni yuklash
     """
     with open(vocab_path, mode = "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -42,16 +41,16 @@ def load_vocab(vocab_path: str = config.VOCAB_PATH):
 def encode(text: str, char2idx: dict) -> list[int]:
     return [char2idx[char] for char in text if char in char2idx]
 
-def decode(idxs: int, idx2char: dict) -> str:
+def decode(idxs: list[int], idx2char: dict) -> str:
     return "".join(idx2char[i] for i in idxs)
 
 class CharDataset(Dataset):
     def __init__(self, encoded_text: list[int], seq_len: int):
-        self.encoded = encoded_text
+        self.encoded = torch.tensor(encoded_text, dtype=torch.long)
         self.seq_len = seq_len
 
     def __len__(self):
-        return len(self.encoded) - self.seq_len
+        return max(0, len(self.encoded) - self.seq_len)
 
     def __getitem__(self, idx):
         x = self.encoded[idx : idx + self.seq_len]
