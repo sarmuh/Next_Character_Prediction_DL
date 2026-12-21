@@ -55,7 +55,7 @@ class CharDataset(Dataset):
     def __getitem__(self, idx):
         x = self.encoded[idx : idx + self.seq_len]
         y = self.encoded[idx + 1 : idx + self.seq_len + 1]
-        return torch.tensor(x, dtype = torch.long), torch.tensor(y, dtype = torch.long)
+        return x, y
 
 def get_dataloader():
     with open(config.RAW_TEXT_PATH, mode = "r", encoding="utf-8") as file:

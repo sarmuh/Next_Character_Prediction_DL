@@ -15,6 +15,7 @@ NUM_LAYERS = 2
 
 # Train parametrs
 LR = 0.003
-EPOCHS = 30
+EPOCHS = 5
+GRAD_CLIP = 3  
 
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
