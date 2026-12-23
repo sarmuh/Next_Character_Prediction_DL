@@ -22,3 +22,27 @@ def load_trained_model(model_path: str = config.MODEL_SAVE_PATH):
     return model, char2idx, idx2char
 
 
+def generate_text(
+    model: VnRNN, 
+    char2idx: dict, 
+    idx2char: dict, 
+    prompt: str = "salom ", 
+    length: int = 200, 
+    temp: float = 0.8) -> str:
+    """
+    Generate qilish funksiyasi
+    """
+        
+    cl_prompt  = re.sub(r"[ʻʼ’‘`´]", "'", prompt.lower())
+    input_idx = encode(cl_prompt, char2idx)
+
+    generated = list(cl_prompt)
+
+    with torch.no_grad():
+        x = torch.tensor([input_idx], dtype=torch.long, device=config.DEVICE)
+        logit, h = model(x)
+        last_logit = logit[0, -1, :]
+
+        for _ in range(length):
+            
+    
