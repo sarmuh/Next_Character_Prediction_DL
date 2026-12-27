@@ -49,4 +49,4 @@ if __name__ == "__main__":
     model, char2idx, idx2char = load_trained_lstm()
     for temp in [0.5, 0.8, 1.2]:
         print(f"\n=== LSTM | Temperature = {temp} ===")
-        print(generate_text(model, char2idx, idx2char, prompt="o'zbekiston ", length=250, temperature=temp))
+        print(generate_text(model, char2idx, idx2char, prompt="salom", length=500, temperature=temp))
