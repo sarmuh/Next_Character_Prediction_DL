@@ -3,7 +3,10 @@ import torch
 #Yo'llar (Paths)
 RAW_TEXT_PATH = "data/raw_text.txt"
 VOCAB_PATH = "data/vocab.json"
-MODEL_SAVE_PATH = "saved_models/vanilla_rnn.pt"
+
+MODEL_SAVE_PATH_RNN = "saved_models/vanilla_rnn.pt"
+MODEL_SAVE_PATH_LSTM = "saved_models/lstm.pt"
+MODEL_SAVE_PATH_RNN = "saved_models/gru.pt"
 
 #Data parametrs
 SEQ_LEN = 64
@@ -17,5 +20,6 @@ NUM_LAYERS = 2
 LR = 0.003
 EPOCHS = 5
 GRAD_CLIP = 3  
+DROPOUT = 0.2
 
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
