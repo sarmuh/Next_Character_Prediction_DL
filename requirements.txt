@@ -1,0 +1,6 @@
+# Uzbek Char-RNN — Kerakli kutubxonalar
+# O'rnatish: pip install -r requirements.txt
+# GPU (CUDA) bilan o'rnatish uchun: https://pytorch.org/get-started/locally/
+
+torch>=2.8.0
+datasets>=5.2.0
